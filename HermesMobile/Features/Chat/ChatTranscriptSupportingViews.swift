@@ -100,9 +100,12 @@ extension EnvironmentValues {
                 text = message.steerText
             } else if message.role == "user" && hidesAttachmentPaths {
                 text = MessageAttachment.contentWithoutAttachedFilesMarker(in: content)
+            } else if message.role == "assistant" {
+                text = message.assistantDisplayText
             } else {
                 text = content
             }
+
             if text.range(of: query, options: [.caseInsensitive, .diacriticInsensitive], locale: .current) != nil {
                 matches.append(row.renderID)
             }
