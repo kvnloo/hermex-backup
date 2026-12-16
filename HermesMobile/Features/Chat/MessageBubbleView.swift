@@ -619,12 +619,9 @@ struct MessageBubbleView: View {
     }
 
     private var messageText: String {
-        guard let content = message.content, !content.isEmpty else {
-            return " "
-        }
-
-        return content
+        message.assistantDisplayText
     }
+
 
     private var userBubbleText: String {
         let content = message.content ?? ""
